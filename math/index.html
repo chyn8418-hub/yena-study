@@ -1681,5 +1681,11 @@ function renderAll() {
 
 renderAll();
 </script>
+<script src="../sync.js"></script>
+<script>
+if (window.initYenaSync) {
+  window.initYenaSync("math", "yena_math_", renderAll);
+}
+</script>
 </body>
 </html>
