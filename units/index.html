@@ -208,10 +208,6 @@ html, body {
         <div class="brand-sub">길이 · 시간 · 무게 · 들이 · 돈 20과 완성</div>
       </div>
     </div>
-    <div class="top-badges">
-      <button class="pill-btn pill-wrong" onclick="switchTab('wrong')"><span>📝</span><span id="wrongBadgeCount">0</span></button>
-      <button class="pill-btn pill-reward" onclick="switchTab('reward')"><span>📱</span><span id="rewardBadgeMin">0분</span></button>
-    </div>
   </header>
 
   <main id="viewMap"></main>
@@ -297,8 +293,6 @@ let qList = [], qIndex = 0, qScore = 0, qAnswered = false, qWrongInRun = [];
 
 function updateTopBadges() {
   document.getElementById("topMong").innerHTML = getMongSVG("happy", 38);
-  document.getElementById("wrongBadgeCount").textContent = getWrongNotes().length;
-  document.getElementById("rewardBadgeMin").textContent = `${getRewardMinutes()}분`;
 }
 
 function switchTab(tab) {

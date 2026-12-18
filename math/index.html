@@ -737,14 +737,6 @@ html, body {
         <div class="brand-sub">7세 출발 → 초2 수학 완성 20과</div>
       </div>
     </div>
-    <div class="top-badges">
-      <button class="pill-btn pill-wrong" onclick="switchTab('wrong')">
-        <span>📝</span><span id="wrongBadgeCount">0</span>
-      </button>
-      <button class="pill-btn pill-reward" onclick="switchTab('reward')">
-        <span>📱</span><span id="rewardBadgeMin">0분</span>
-      </button>
-    </div>
   </header>
 
   <!-- 메인 화면들 -->
@@ -928,8 +920,6 @@ let qWrongInRun = [];
 // ---- 헤더 & 네비게이션 ----
 function updateTopBadges() {
   document.getElementById("topToto").innerHTML = getTotoSVG("happy", 38);
-  document.getElementById("wrongBadgeCount").textContent = getWrongNotes().length;
-  document.getElementById("rewardBadgeMin").textContent = `${getRewardMinutes()}분`;
 }
 
 function switchTab(tab) {
