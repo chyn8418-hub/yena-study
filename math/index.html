@@ -1,0 +1,1685 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>예나의 수학 탐험대</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@700&family=Jua&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" />
+<style>
+/*
+  Three looks considered:
+  1. Pastel Boardgame Trail — warm butter-cream board (#FFF9EB), rounded stepping-stone lesson tiles, mint/coral/sky accents, cute bunny guide Toto.
+  2. Space Explorer Cockpit — deep navy starfield, planet stages, neon telemetry.
+  3. Forest Fruit Shop — mint meadow ground, wooden crates, apple counters.
+
+  Chosen: Pastel Boardgame Trail (#FFF9EB ground, #FFFFFF soft raised tiles with 4px bottom lip for tactile toy-button feel).
+  Fits a 9-year-old girl practicing elementary math like a tablet game: bright, gentle on the eyes, playful yet high-contrast (>4.5:1) for numbers and equations.
+*/
+
+:root {
+  --bg: #FFF9EB;
+  --surface: #FFFFFF;
+  --surface-soft: #FFF3D6;
+  --ink: #2D2A32;
+  --ink-muted: #6E6778;
+  --line: #F0E4C8;
+  --coral: #FF7A6B;
+  --coral-dark: #E05A4B;
+  --mint: #38B8A7;
+  --mint-dark: #259485;
+  --sky: #5AA9FF;
+  --sky-dark: #3684DC;
+  --amber: #FFB53D;
+  --amber-dark: #D98E16;
+  --lavender: #9C7CF4;
+  --lavender-dark: #7856D6;
+  --danger: #E5484D;
+  --radius-lg: 22px;
+  --radius-md: 16px;
+  --safe-b: env(safe-area-inset-bottom, 0px);
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body {
+  margin: 0; padding: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+  line-height: 1.45;
+  min-height: 100vh;
+}
+
+.app-shell {
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 14px 16px calc(92px + var(--safe-b));
+}
+
+/* Top Bar */
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background: var(--surface);
+  border: 2px solid var(--line);
+  border-radius: var(--radius-lg);
+  padding: 10px 14px;
+  box-shadow: 0 4px 0 var(--line);
+  margin-bottom: 16px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.toto-mini {
+  width: 44px; height: 44px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #FFF0DF;
+  display: grid;
+  place-items: center;
+  border: 2px solid #FFD8B0;
+}
+
+.brand-title {
+  font-family: 'Jua', sans-serif;
+  font-size: 20px;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.brand-sub {
+  font-size: 12px;
+  color: var(--ink-muted);
+}
+
+.top-badges {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.pill-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 40px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 2px solid transparent;
+  font-family: 'Jua', sans-serif;
+  font-size: 15px;
+  cursor: pointer;
+  transition: transform 0.1s ease;
+}
+.pill-btn:active { transform: translateY(2px); }
+
+.pill-reward {
+  background: #FFF3D1;
+  border-color: #FFD166;
+  color: #8C5500;
+}
+.pill-wrong {
+  background: #FFECEA;
+  border-color: #FFB4AC;
+  color: #A62B21;
+}
+
+/* Toto Hero Banner */
+.toto-banner {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: linear-gradient(135deg, #FFFFFF 0%, #FFF5DE 100%);
+  border: 2px solid var(--line);
+  border-radius: var(--radius-lg);
+  padding: 14px 16px;
+  margin-bottom: 18px;
+  box-shadow: 0 4px 0 var(--line);
+}
+
+.toto-avatar-lg {
+  width: 72px; height: 72px;
+  flex-shrink: 0;
+}
+
+.speech-bubble {
+  flex: 1;
+  min-width: 0;
+}
+
+.speech-text {
+  font-family: 'Gaegu', 'Pretendard', sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--ink);
+  margin: 0 0 4px;
+}
+
+.progress-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.progress-track {
+  flex: 1;
+  height: 12px;
+  background: #EFE4CA;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--mint), #63D9C8);
+  border-radius: 999px;
+  transition: width 0.35s ease;
+}
+
+.progress-label {
+  font-family: 'Jua', sans-serif;
+  font-size: 14px;
+  color: var(--mint-dark);
+  white-space: nowrap;
+}
+
+/* Unit Sections & Boardgame Map */
+.unit-card {
+  border-radius: var(--radius-lg);
+  padding: 16px;
+  margin-bottom: 18px;
+  border: 2px solid rgba(0,0,0,0.06);
+}
+
+.unit-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.unit-title {
+  font-family: 'Jua', sans-serif;
+  font-size: 18px;
+  margin: 0;
+}
+
+.unit-count {
+  font-family: 'Jua', sans-serif;
+  font-size: 14px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: rgba(255,255,255,0.85);
+}
+
+.lesson-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+@media (min-width: 680px) {
+  .lesson-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.lesson-tile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  text-align: left;
+  background: var(--surface);
+  border: 2px solid #E8DFC8;
+  border-radius: var(--radius-md);
+  padding: 12px;
+  min-height: 122px;
+  cursor: pointer;
+  box-shadow: 0 4px 0 #E0D5B8;
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
+  color: var(--ink);
+  font-family: inherit;
+}
+
+.lesson-tile:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 #E0D5B8;
+}
+
+.lesson-tile.current {
+  border-color: var(--coral);
+  box-shadow: 0 4px 0 var(--coral-dark);
+  animation: gentlePulse 2.2s infinite;
+}
+
+.lesson-tile.passed {
+  border-color: var(--mint);
+  box-shadow: 0 4px 0 var(--mint-dark);
+  background: #F6FFFD;
+}
+
+.lesson-tile.locked {
+  background: rgba(255,255,255,0.55);
+  border-color: #E2DAC6;
+  box-shadow: none;
+  color: var(--ink-muted);
+  cursor: not-allowed;
+}
+
+@keyframes gentlePulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.018); }
+}
+
+.lesson-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 6px;
+}
+
+.lesson-num {
+  font-family: 'Jua', sans-serif;
+  font-size: 15px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: var(--surface-soft);
+}
+
+.lesson-tile.passed .lesson-num {
+  background: #D7F5F0;
+  color: #166B5F;
+}
+.lesson-tile.current .lesson-num {
+  background: #FFE5E1;
+  color: #B93829;
+}
+
+.lesson-status-icon {
+  font-size: 18px;
+}
+
+.lesson-name {
+  font-family: 'Jua', sans-serif;
+  font-size: 15px;
+  line-height: 1.3;
+  margin-bottom: 6px;
+}
+
+.lesson-meta {
+  font-size: 12px;
+  color: var(--ink-muted);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* Toy Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 48px;
+  padding: 10px 18px;
+  border-radius: 16px;
+  border: none;
+  font-family: 'Jua', sans-serif;
+  font-size: 17px;
+  cursor: pointer;
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+.btn:active { transform: translateY(3px); }
+
+.btn-primary {
+  background: var(--coral);
+  color: #fff;
+  box-shadow: 0 4px 0 var(--coral-dark);
+}
+.btn-primary:active { box-shadow: 0 1px 0 var(--coral-dark); }
+
+.btn-mint {
+  background: var(--mint);
+  color: #fff;
+  box-shadow: 0 4px 0 var(--mint-dark);
+}
+.btn-mint:active { box-shadow: 0 1px 0 var(--mint-dark); }
+
+.btn-sky {
+  background: var(--sky);
+  color: #fff;
+  box-shadow: 0 4px 0 var(--sky-dark);
+}
+.btn-sky:active { box-shadow: 0 1px 0 var(--sky-dark); }
+
+.btn-amber {
+  background: var(--amber);
+  color: #4A2B00;
+  box-shadow: 0 4px 0 var(--amber-dark);
+}
+.btn-amber:active { box-shadow: 0 1px 0 var(--amber-dark); }
+
+.btn-ghost {
+  background: var(--surface);
+  color: var(--ink);
+  border: 2px solid var(--line);
+  box-shadow: 0 3px 0 var(--line);
+}
+
+/* Study / Quiz / Test Screen */
+.stage-card {
+  background: var(--surface);
+  border: 2px solid var(--line);
+  border-radius: var(--radius-lg);
+  padding: 18px;
+  box-shadow: 0 5px 0 var(--line);
+}
+
+.stage-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.mode-tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+
+.mode-chip {
+  flex: 1;
+  min-width: 90px;
+  min-height: 44px;
+  border-radius: 14px;
+  border: 2px solid var(--line);
+  background: #FAF5E8;
+  font-family: 'Jua', sans-serif;
+  font-size: 15px;
+  color: var(--ink-muted);
+  cursor: pointer;
+}
+.mode-chip.active {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #FFF;
+}
+
+/* Visual Concept Widgets */
+.visual-box {
+  background: #FFFBF2;
+  border: 2px dashed #E5D4AD;
+  border-radius: var(--radius-md);
+  padding: 16px;
+  margin: 12px 0;
+  text-align: center;
+}
+
+.emoji-cluster {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  font-size: 32px;
+  margin: 8px 0;
+}
+
+.ten-frame {
+  display: grid;
+  grid-template-columns: repeat(5, 44px);
+  gap: 6px;
+  justify-content: center;
+  margin: 10px auto;
+}
+
+.tf-cell {
+  width: 44px; height: 44px;
+  border-radius: 10px;
+  border: 2px solid #D9C8A2;
+  background: #fff;
+  display: grid;
+  place-items: center;
+  font-size: 22px;
+  cursor: pointer;
+  user-select: none;
+}
+.tf-cell.filled {
+  background: #FFE1DC;
+  border-color: var(--coral);
+}
+
+.num-line {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 4px;
+  padding: 10px 4px;
+  overflow-x: auto;
+}
+.nl-node {
+  min-width: 34px; height: 34px;
+  border-radius: 50%;
+  background: #fff;
+  border: 2px solid #D9C8A2;
+  display: grid;
+  place-items: center;
+  font-family: 'Jua', sans-serif;
+  font-size: 16px;
+}
+.nl-node.hl {
+  background: var(--coral);
+  border-color: var(--coral-dark);
+  color: #fff;
+  transform: scale(1.12);
+}
+
+.base10-wrap {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 18px;
+  flex-wrap: wrap;
+  margin: 8px 0;
+}
+.ten-rod {
+  width: 24px;
+  height: 76px;
+  border-radius: 6px;
+  background: linear-gradient(180deg, #5AA9FF, #3684DC);
+  border: 2px solid #2468B8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-family: 'Jua', sans-serif;
+  font-size: 12px;
+}
+.one-cube {
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  background: #FFB53D;
+  border: 2px solid #D98E16;
+  display: inline-grid;
+  place-items: center;
+  font-family: 'Jua', sans-serif;
+  font-size: 12px;
+  color: #4A2B00;
+}
+.hundred-flat {
+  width: 66px;
+  height: 66px;
+  border-radius: 10px;
+  background: #9C7CF4;
+  border: 2px solid #7856D6;
+  color: #fff;
+  font-family: 'Jua', sans-serif;
+  font-size: 16px;
+  display: grid;
+  place-items: center;
+}
+
+.vertical-math {
+  display: inline-block;
+  font-family: 'Jua', sans-serif;
+  font-size: 28px;
+  text-align: right;
+  background: #fff;
+  padding: 12px 22px;
+  border-radius: 14px;
+  border: 2px solid var(--line);
+  letter-spacing: 3px;
+}
+.vertical-math .vm-line {
+  border-top: 3px solid var(--ink);
+  margin-top: 4px;
+  padding-top: 4px;
+  color: var(--coral-dark);
+}
+
+.group-plate {
+  display: inline-flex;
+  gap: 4px;
+  padding: 8px 12px;
+  border-radius: 999px;
+  background: #fff;
+  border: 2px solid #FFD166;
+  font-size: 24px;
+}
+
+/* Question Area */
+.q-prompt {
+  font-family: 'Jua', sans-serif;
+  font-size: 22px;
+  line-height: 1.4;
+  margin: 8px 0 14px;
+  text-align: center;
+}
+
+.choices-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.choice-btn {
+  min-height: 62px;
+  border-radius: 18px;
+  border: 2px solid #E5D9BD;
+  background: #FFFFFF;
+  box-shadow: 0 4px 0 #E0D3B4;
+  font-family: 'Jua', sans-serif;
+  font-size: 22px;
+  color: var(--ink);
+  cursor: pointer;
+  transition: transform 0.1s ease;
+}
+.choice-btn:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 #E0D3B4;
+}
+.choice-btn.correct {
+  background: #D9F7F1;
+  border-color: var(--mint);
+  box-shadow: 0 4px 0 var(--mint-dark);
+  color: #135C52;
+}
+.choice-btn.wrong {
+  background: #FFE5E3;
+  border-color: var(--danger);
+  box-shadow: 0 4px 0 #B83237;
+  color: #961E22;
+}
+
+.feedback-box {
+  margin-top: 14px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  font-size: 15px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.feedback-box.ok { background: #E4FBF6; border: 2px solid #8CE0D0; color: #125E53; }
+.feedback-box.no { background: #FFF0EE; border: 2px solid #FFB9B0; color: #8F251C; }
+
+/* Bottom Navigation */
+.bottom-nav {
+  position: fixed;
+  left: 0; right: 0; bottom: 0;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(8px);
+  border-top: 2px solid var(--line);
+  padding: 6px 12px calc(6px + var(--safe-b));
+  z-index: 40;
+}
+
+.bottom-nav-inner {
+  max-width: 920px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+}
+
+.nav-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 50px;
+  border: none;
+  background: transparent;
+  border-radius: 12px;
+  color: var(--ink-muted);
+  font-family: 'Jua', sans-serif;
+  font-size: 12px;
+  cursor: pointer;
+  gap: 2px;
+}
+.nav-item.active {
+  background: #FFF3D6;
+  color: #A85B00;
+}
+.nav-ico { font-size: 20px; }
+
+/* Reward & Wrong Notes Cards */
+.info-card {
+  background: var(--surface);
+  border: 2px solid var(--line);
+  border-radius: var(--radius-lg);
+  padding: 16px;
+  box-shadow: 0 4px 0 var(--line);
+  margin-bottom: 14px;
+}
+
+.reward-hero {
+  background: linear-gradient(135deg, #FFE082, #FFB74D);
+  color: #4A2B00;
+  border: 2px solid #F0A12B;
+  border-radius: var(--radius-lg);
+  padding: 20px;
+  text-align: center;
+  margin-bottom: 16px;
+  box-shadow: 0 5px 0 #D98E16;
+}
+.reward-big {
+  font-family: 'Jua', sans-serif;
+  font-size: 44px;
+  margin: 4px 0;
+}
+
+.tier-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+.tier-table th, .tier-table td {
+  padding: 10px 8px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+}
+.tier-table td:last-child, .tier-table th:last-child {
+  text-align: right;
+  font-family: 'Jua', sans-serif;
+}
+
+.wrong-item {
+  background: #FFFDF8;
+  border: 2px solid #F2DEC0;
+  border-radius: 16px;
+  padding: 12px 14px;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.tag {
+  display: inline-block;
+  font-family: 'Jua', sans-serif;
+  font-size: 12px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #FFE5E1;
+  color: #A62B21;
+}
+
+.hidden { display: none !important; }
+</style>
+</head>
+<body>
+<div class="app-shell">
+  <!-- 상단 바 -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="toto-mini" id="topToto"></div>
+      <div>
+        <div class="brand-title">예나의 수학 탐험대</div>
+        <div class="brand-sub">7세 출발 → 초2 수학 완성 20과</div>
+      </div>
+    </div>
+    <div class="top-badges">
+      <button class="pill-btn pill-wrong" onclick="switchTab('wrong')">
+        <span>📝</span><span id="wrongBadgeCount">0</span>
+      </button>
+      <button class="pill-btn pill-reward" onclick="switchTab('reward')">
+        <span>📱</span><span id="rewardBadgeMin">0분</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- 메인 화면들 -->
+  <main id="viewMap"></main>
+  <main id="viewStage" class="hidden"></main>
+  <main id="viewWrong" class="hidden"></main>
+  <main id="viewReward" class="hidden"></main>
+  <main id="viewStats" class="hidden"></main>
+</div>
+
+<!-- 하단 탭바 -->
+<nav class="bottom-nav">
+  <div class="bottom-nav-inner">
+    <button class="nav-item active" id="navMap" onclick="switchTab('map')">
+      <span class="nav-ico">🗺️</span><span>탐험 지도</span>
+    </button>
+    <button class="nav-item" id="navWrong" onclick="switchTab('wrong')">
+      <span class="nav-ico">📝</span><span>오답 노트</span>
+    </button>
+    <button class="nav-item" id="navReward" onclick="switchTab('reward')">
+      <span class="nav-ico">📱</span><span>보상 지갑</span>
+    </button>
+    <button class="nav-item" id="navStats" onclick="switchTab('stats')">
+      <span class="nav-ico">🏆</span><span>성장 기록</span>
+    </button>
+  </div>
+</nav>
+
+<script src="curriculum.js"></script>
+<script>
+// ---- 귀여운 토끼 캐릭터 '토토' SVG 생성기 ----
+function getTotoSVG(mood = "happy", size = 72) {
+  const cheek = "#FF9E9E";
+  let eyes = `
+    <circle cx="36" cy="48" r="3.6" fill="#2D2A32"/>
+    <circle cx="54" cy="48" r="3.6" fill="#2D2A32"/>
+    <circle cx="37.2" cy="46.8" r="1.2" fill="#FFF"/>
+    <circle cx="55.2" cy="46.8" r="1.2" fill="#FFF"/>
+  `;
+  let mouth = `<path d="M41 55 Q45 59 49 55" stroke="#2D2A32" stroke-width="2.4" fill="none" stroke-linecap="round"/>`;
+  let extra = "";
+
+  if (mood === "excited" || mood === "crown") {
+    eyes = `
+      <path d="M32 48 Q36 43 40 48" stroke="#2D2A32" stroke-width="2.8" fill="none" stroke-linecap="round"/>
+      <path d="M50 48 Q54 43 58 48" stroke="#2D2A32" stroke-width="2.8" fill="none" stroke-linecap="round"/>
+    `;
+    mouth = `<path d="M40 54 Q45 62 50 54 Z" fill="#FF7A6B" stroke="#2D2A32" stroke-width="2"/>`;
+    extra = `<text x="64" y="34" font-size="16">✨</text>`;
+  } else if (mood === "encourage") {
+    mouth = `<path d="M42 56 Q45 54 48 56" stroke="#2D2A32" stroke-width="2.3" fill="none" stroke-linecap="round"/>`;
+    extra = `<text x="64" y="34" font-size="14">💪</text>`;
+  }
+
+  const crown = mood === "crown"
+    ? `<polygon points="34,20 39,10 45,17 51,10 56,20" fill="#FFD166" stroke="#D98E16" stroke-width="2" stroke-linejoin="round"/>`
+    : "";
+
+  return `<svg width="${size}" height="${size}" viewBox="0 0 90 90" xmlns="http://www.w3.org/2000/svg">
+    <ellipse cx="33" cy="22" rx="8" ry="18" fill="#FFFFFF" stroke="#E0D5B8" stroke-width="2.5"/>
+    <ellipse cx="33" cy="23" rx="4" ry="12" fill="#FFD2CC"/>
+    <ellipse cx="57" cy="22" rx="8" ry="18" fill="#FFFFFF" stroke="#E0D5B8" stroke-width="2.5"/>
+    <ellipse cx="57" cy="23" rx="4" ry="12" fill="#FFD2CC"/>
+    ${crown}
+    <circle cx="45" cy="50" r="26" fill="#FFFFFF" stroke="#E0D5B8" stroke-width="2.5"/>
+    <circle cx="30" cy="54" r="4.5" fill="${cheek}" opacity="0.65"/>
+    <circle cx="60" cy="54" r="4.5" fill="${cheek}" opacity="0.65"/>
+    ${eyes}
+    <ellipse cx="45" cy="52" rx="2.8" ry="2" fill="#FF7A6B"/>
+    ${mouth}
+    ${extra}
+  </svg>`;
+}
+
+// ---- 효과음 (iPhone에서는 AudioContext 부재 시 무음 안전 처리) ----
+function playTone(type) {
+  try {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return;
+    const ctx = new AC();
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    const now = ctx.currentTime;
+    if (type === "ok") {
+      osc.frequency.setValueAtTime(523.25, now);
+      osc.frequency.setValueAtTime(659.25, now + 0.08);
+      gain.gain.setValueAtTime(0.12, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
+      osc.start(now); osc.stop(now + 0.25);
+    } else if (type === "win") {
+      osc.frequency.setValueAtTime(523.25, now);
+      osc.frequency.setValueAtTime(659.25, now + 0.09);
+      osc.frequency.setValueAtTime(783.99, now + 0.18);
+      osc.frequency.setValueAtTime(1046.5, now + 0.27);
+      gain.gain.setValueAtTime(0.14, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.5);
+      osc.start(now); osc.stop(now + 0.5);
+    } else {
+      osc.frequency.setValueAtTime(280, now);
+      osc.frequency.setValueAtTime(220, now + 0.1);
+      gain.gain.setValueAtTime(0.1, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
+      osc.start(now); osc.stop(now + 0.25);
+    }
+  } catch (_) {}
+}
+
+// ---- 상태 관리 (localStorage 키 분리: 항목별 저장, 초기 로드 시 쓰기 금지) ----
+function getLessonState(id) {
+  const raw = localStorage.getItem(`yena_math_lesson_${id}`);
+  if (raw) {
+    try { return JSON.parse(raw); } catch (_) {}
+  }
+  return {
+    unlocked: id === 1,
+    conceptDone: false,
+    quizBest: 0,
+    testBest: 0,
+    passed: false,
+    rewardTierClaimed: 0 // 0: 없음, 1: 70-80(+5분), 2: 90(+15분), 3: 100(+20분)
+  };
+}
+
+function saveLessonState(id, st) {
+  localStorage.setItem(`yena_math_lesson_${id}`, JSON.stringify(st));
+}
+
+function getWrongNotes() {
+  const raw = localStorage.getItem("yena_math_wrong_notes");
+  if (raw) { try { return JSON.parse(raw); } catch (_) {} }
+  return [];
+}
+function saveWrongNotes(list) {
+  localStorage.setItem("yena_math_wrong_notes", JSON.stringify(list));
+}
+
+function getRewardMinutes() {
+  const raw = localStorage.getItem("yena_math_reward_minutes");
+  return raw ? parseInt(raw, 10) || 0 : 0;
+}
+function setRewardMinutes(min) {
+  localStorage.setItem("yena_math_reward_minutes", String(Math.max(0, min)));
+}
+
+function getRewardLogs() {
+  const raw = localStorage.getItem("yena_math_reward_log");
+  if (raw) { try { return JSON.parse(raw); } catch (_) {} }
+  return [];
+}
+function addRewardLog(text, delta) {
+  const logs = getRewardLogs();
+  const d = new Date();
+  const ts = `${d.getMonth() + 1}/${d.getDate()} ${String(d.getHours()).padStart(2,"0")}:${String(d.getMinutes()).padStart(2,"0")}`;
+  logs.unshift({ ts, text, delta });
+  localStorage.setItem("yena_math_reward_log", JSON.stringify(logs.slice(0, 40)));
+}
+
+function isParentUnlockAll() {
+  return localStorage.getItem("yena_math_parent_unlock") === "1";
+}
+function toggleParentUnlockAll() {
+  const next = !isParentUnlockAll();
+  localStorage.setItem("yena_math_parent_unlock", next ? "1" : "0");
+  renderAll();
+}
+
+// ---- 현재 진행 상태 변수 ----
+let currentTab = "map";
+let activeLessonId = null;
+let activeMode = "concept"; // concept | quiz | test | wrong_retry
+let conceptIndex = 0;
+let interactiveTenCount = 0;
+let qList = [];
+let qIndex = 0;
+let qScore = 0;
+let qAnswered = false;
+let qWrongInRun = [];
+
+// ---- 헤더 & 네비게이션 ----
+function updateTopBadges() {
+  document.getElementById("topToto").innerHTML = getTotoSVG("happy", 38);
+  document.getElementById("wrongBadgeCount").textContent = getWrongNotes().length;
+  document.getElementById("rewardBadgeMin").textContent = `${getRewardMinutes()}분`;
+}
+
+function switchTab(tab) {
+  currentTab = tab;
+  ["viewMap", "viewStage", "viewWrong", "viewReward", "viewStats"].forEach(id => {
+    document.getElementById(id).classList.add("hidden");
+  });
+  ["navMap", "navWrong", "navReward", "navStats"].forEach(id => {
+    document.getElementById(id).classList.remove("active");
+  });
+
+  if (tab === "map") {
+    document.getElementById("viewMap").classList.remove("hidden");
+    document.getElementById("navMap").classList.add("active");
+    renderMap();
+  } else if (tab === "stage") {
+    document.getElementById("viewStage").classList.remove("hidden");
+    document.getElementById("navMap").classList.add("active");
+  } else if (tab === "wrong") {
+    document.getElementById("viewWrong").classList.remove("hidden");
+    document.getElementById("navWrong").classList.add("active");
+    renderWrong();
+  } else if (tab === "reward") {
+    document.getElementById("viewReward").classList.remove("hidden");
+    document.getElementById("navReward").classList.add("active");
+    renderReward();
+  } else if (tab === "stats") {
+    document.getElementById("viewStats").classList.remove("hidden");
+    document.getElementById("navStats").classList.add("active");
+    renderStats();
+  }
+  updateTopBadges();
+  window.scrollTo({ top: 0, behavior: "instant" });
+}
+
+// ---- 1. 탐험 지도 렌더링 ----
+function renderMap() {
+  const unlockAll = isParentUnlockAll();
+  let passedCount = 0;
+  let nextLessonId = 1;
+  for (let i = 1; i <= 20; i++) {
+    const st = getLessonState(i);
+    if (st.passed) {
+      passedCount++;
+      nextLessonId = Math.min(20, i + 1);
+    }
+  }
+  const pct = Math.round((passedCount / 20) * 100);
+  const nextLesson = window.YENA_LESSONS[nextLessonId - 1];
+
+  const greeting = passedCount === 20
+    ? "와!! 예나가 20과까지 모두 통과했어요! 정말 대단해요! 👑"
+    : passedCount === 0
+    ? "안녕 예나야! 나는 토토야. 1과부터 같이 신나게 탐험해 볼까?"
+    : `잘하고 있어 예나야! 오늘은 ${nextLessonId}과 「${nextLesson.title}」에 도전해 보자!`;
+
+  let html = `
+    <section class="toto-banner">
+      <div class="toto-avatar-lg">${getTotoSVG(passedCount === 20 ? "crown" : "happy", 72)}</div>
+      <div class="speech-bubble">
+        <p class="speech-text">${greeting}</p>
+        <div class="progress-row">
+          <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
+          <div class="progress-label">${passedCount} / 20과 완료</div>
+        </div>
+      </div>
+    </section>
+  `;
+
+  window.YENA_UNITS.forEach(unit => {
+    const lessons = window.YENA_LESSONS.filter(l => l.unit === unit.id);
+    const unitPassed = lessons.filter(l => getLessonState(l.id).passed).length;
+    html += `
+      <section class="unit-card" style="background:${unit.bg};">
+        <div class="unit-header">
+          <h2 class="unit-title" style="color:${unit.color};">${unit.name}</h2>
+          <span class="unit-count">${unitPassed}/${lessons.length}</span>
+        </div>
+        <div class="lesson-grid">
+    `;
+
+    lessons.forEach(l => {
+      const st = getLessonState(l.id);
+      const isOpen = unlockAll || st.unlocked || st.passed;
+      const isCurrent = isOpen && !st.passed && l.id === nextLessonId;
+      const cls = st.passed ? "passed" : isCurrent ? "current" : isOpen ? "" : "locked";
+      const icon = st.passed ? "⭐" : isOpen ? "🐰" : "🔒";
+      const bestText = st.testBest > 0 ? `최고 ${st.testBest}점` : l.level;
+
+      html += `
+        <button class="lesson-tile ${cls}" ${isOpen ? `onclick="openLesson(${l.id})"` : "disabled"}>
+          <div>
+            <div class="lesson-top">
+              <span class="lesson-num">${l.id}과</span>
+              <span class="lesson-status-icon">${icon}</span>
+            </div>
+            <div class="lesson-name">${l.title}</div>
+          </div>
+          <div class="lesson-meta">
+            <span>${bestText}</span>
+            <span>${st.passed ? "통과!" : isOpen ? "도전 →" : "90점 필요"}</span>
+          </div>
+        </button>
+      `;
+    });
+
+    html += `</div></section>`;
+  });
+
+  document.getElementById("viewMap").innerHTML = html;
+}
+
+// ---- 2. 과 학습 화면 (개념 / 연습퀴즈 / 통과테스트) ----
+function openLesson(lessonId) {
+  activeLessonId = lessonId;
+  activeMode = "concept";
+  conceptIndex = 0;
+  const lesson = window.YENA_LESSONS[lessonId - 1];
+  const firstVis = lesson.concepts[0]?.visual;
+  interactiveTenCount = firstVis?.filled || 5;
+  switchTab("stage");
+  renderStage();
+}
+
+function setStageMode(mode) {
+  activeMode = mode;
+  if (mode === "concept") {
+    conceptIndex = 0;
+  } else if (mode === "quiz") {
+    qList = window.generateQuestionSet(activeLessonId, 6);
+    qIndex = 0; qScore = 0; qAnswered = false; qWrongInRun = [];
+  } else if (mode === "test") {
+    qList = window.generateQuestionSet(activeLessonId, 10);
+    qIndex = 0; qScore = 0; qAnswered = false; qWrongInRun = [];
+  }
+  renderStage();
+}
+
+function renderConceptVisual(vis) {
+  if (!vis) return "";
+  if (vis.type === "count_apples") {
+    return `<div class="visual-box">
+      <div class="emoji-cluster">${"🍎".repeat(vis.count)}</div>
+      <div style="font-family:'Jua'; color:#B93829;">${vis.label}</div>
+    </div>`;
+  }
+  if (vis.type === "number_line") {
+    let nodes = "";
+    for (let i = vis.min; i <= vis.max; i++) {
+      const hl = vis.highlight.includes(i) ? "hl" : "";
+      nodes += `<div class="nl-node ${hl}">${i}</div>`;
+    }
+    return `<div class="visual-box">
+      <div class="num-line">${nodes}</div>
+      <div style="font-size:14px; color:var(--ink-muted); margin-top:6px;">${vis.note}</div>
+    </div>`;
+  }
+  if (vis.type === "ten_frame") {
+    let cells = "";
+    for (let i = 0; i < 10; i++) {
+      const f = i < interactiveTenCount;
+      cells += `<div class="tf-cell ${f ? "filled" : ""}" onclick="toggleTenCell(${i})">${f ? "🍓" : ""}</div>`;
+    }
+    return `<div class="visual-box">
+      <div style="font-size:13px; color:var(--ink-muted); margin-bottom:6px;">칸을 직접 눌러서 채워 보세요!</div>
+      <div class="ten-frame">${cells}</div>
+      <div style="font-family:'Jua'; font-size:18px; color:var(--coral-dark);">
+        ${interactiveTenCount} + ${10 - interactiveTenCount} = 10
+      </div>
+    </div>`;
+  }
+  if (vis.type === "pairs_10") {
+    const pairs = [[1,9],[2,8],[3,7],[4,6],[5,5]];
+    return `<div class="visual-box" style="display:flex; flex-wrap:wrap; gap:8px; justify-content:center;">
+      ${pairs.map(([a,b]) => `<div style="background:#fff; border:2px solid #FFD166; border-radius:12px; padding:8px 14px; font-family:'Jua'; font-size:18px;">${a} + ${b} = 10</div>`).join("")}
+    </div>`;
+  }
+  if (vis.type === "base10") {
+    return `<div class="visual-box">
+      <div class="base10-wrap">
+        <div style="display:flex; gap:6px;">${Array(vis.tens).fill(`<div class="ten-rod">10</div>`).join("")}</div>
+        <div style="display:flex; gap:4px; flex-wrap:wrap; max-width:110px;">${Array(vis.ones).fill(`<div class="one-cube">1</div>`).join("")}</div>
+      </div>
+      <div style="font-family:'Jua'; margin-top:8px; color:#2468B8;">${vis.note}</div>
+    </div>`;
+  }
+  if (vis.type === "base100") {
+    return `<div class="visual-box">
+      <div class="base10-wrap">
+        <div style="display:flex; gap:6px;">${Array(vis.h).fill(`<div class="hundred-flat">100</div>`).join("")}</div>
+        <div style="display:flex; gap:4px;">${Array(vis.t).fill(`<div class="ten-rod">10</div>`).join("")}</div>
+        <div style="display:flex; gap:4px;">${Array(vis.o).fill(`<div class="one-cube">1</div>`).join("")}</div>
+      </div>
+      <div style="font-family:'Jua'; margin-top:8px; color:#7856D6;">${vis.note}</div>
+    </div>`;
+  }
+  if (vis.type === "skip_count") {
+    const arr = Array.from({ length: vis.steps }, (_, i) => vis.start + i * vis.step);
+    return `<div class="visual-box">
+      <div style="font-family:'Jua'; font-size:20px; color:#3684DC;">${arr.join("  →  ")}</div>
+      <div style="font-size:14px; color:var(--ink-muted); margin-top:6px;">${vis.note}</div>
+    </div>`;
+  }
+  if (vis.type === "compare_box") {
+    return `<div class="visual-box">
+      <div style="font-family:'Jua'; font-size:28px;">${vis.a} <span style="color:var(--coral);">${vis.op}</span> ${vis.b}</div>
+      <div style="font-size:14px; color:var(--ink-muted); margin-top:6px;">${vis.note}</div>
+    </div>`;
+  }
+  if (vis.type === "add_visual") {
+    return `<div class="visual-box">
+      <div class="emoji-cluster">${"🍎".repeat(vis.a)} ➕ ${"🍏".repeat(vis.b)}</div>
+      <div style="font-family:'Jua'; color:var(--mint-dark);">${vis.note}</div>
+    </div>`;
+  }
+  if (vis.type === "sub_visual") {
+    return `<div class="visual-box">
+      <div class="emoji-cluster">${"🍪".repeat(vis.a - vis.b)} <span style="opacity:0.35; text-decoration:line-through;">${"🍪".repeat(vis.b)}</span></div>
+      <div style="font-family:'Jua'; color:var(--coral-dark);">${vis.note}</div>
+    </div>`;
+  }
+  if (vis.type === "make10_add" || vis.type === "make10_sub") {
+    return `<div class="visual-box">
+      <div style="font-family:'Jua'; font-size:24px; color:var(--ink);">${vis.a} ${vis.type === "make10_add" ? "+" : "-"} ${vis.b}</div>
+      <div style="font-family:'Jua'; font-size:18px; color:var(--mint-dark); margin-top:6px;">💡 ${vis.note}</div>
+    </div>`;
+  }
+  if (vis.type === "two_digit_op" || vis.type === "three_digit_op") {
+    const res = vis.op === "+" ? vis.a + vis.b : vis.a - vis.b;
+    return `<div class="visual-box">
+      <div class="vertical-math">
+        <div>${vis.a}</div>
+        <div>${vis.op} ${vis.b}</div>
+        <div class="vm-line">${res}</div>
+      </div>
+      <div style="font-size:14px; color:var(--ink-muted); margin-top:8px;">${vis.note}</div>
+    </div>`;
+  }
+  if (vis.type === "box_eq") {
+    return `<div class="visual-box">
+      <div style="font-family:'Jua'; font-size:24px;">${vis.eq}</div>
+      <div style="font-family:'Jua'; font-size:18px; color:var(--lavender-dark); margin-top:6px;">👉 ${vis.ans}</div>
+      <div style="font-size:13px; color:var(--ink-muted); margin-top:4px;">${vis.note}</div>
+    </div>`;
+  }
+  if (vis.type === "mul_groups") {
+    const plates = Array(vis.grp || vis.groups).fill(`<div class="group-plate">${"🍓".repeat(vis.perGroup)}</div>`).join(" ");
+    return `<div class="visual-box">
+      <div style="display:flex; flex-wrap:wrap; gap:8px; justify-content:center;">${plates}</div>
+      <div style="font-family:'Jua'; font-size:18px; color:var(--amber-dark); margin-top:8px;">${vis.note}</div>
+    </div>`;
+  }
+  if (vis.type === "trophy_ready") {
+    return `<div class="visual-box">
+      <div style="font-size:48px;">👑</div>
+      <div style="font-family:'Jua'; font-size:18px; color:var(--amber-dark);">${vis.note}</div>
+    </div>`;
+  }
+  return "";
+}
+
+function toggleTenCell(idx) {
+  interactiveTenCount = idx + 1 === interactiveTenCount ? idx : idx + 1;
+  renderStage();
+}
+
+function renderQuestionVisual(vis) {
+  if (!vis) return "";
+  if (vis.type === "emoji_grid") {
+    return `<div class="visual-box"><div class="emoji-cluster">${vis.emoji.repeat(vis.count)}</div></div>`;
+  }
+  if (vis.type === "ten_frame_mini") {
+    let cells = "";
+    for (let i = 0; i < 10; i++) {
+      cells += `<div class="tf-cell ${i < vis.filled ? "filled" : ""}">${i < vis.filled ? "🍓" : ""}</div>`;
+    }
+    return `<div class="visual-box"><div class="ten-frame">${cells}</div></div>`;
+  }
+  if (vis.type === "base10_mini") {
+    return `<div class="visual-box"><div class="base10-wrap">
+      <div style="display:flex; gap:5px;">${Array(vis.tens).fill(`<div class="ten-rod">10</div>`).join("")}</div>
+      <div style="display:flex; gap:4px; flex-wrap:wrap; max-width:110px;">${Array(vis.ones).fill(`<div class="one-cube">1</div>`).join("")}</div>
+    </div></div>`;
+  }
+  if (vis.type === "emoji_add") {
+    return `<div class="visual-box"><div class="emoji-cluster">${vis.emoji.repeat(vis.a)} ➕ ${vis.emoji.repeat(vis.b)}</div></div>`;
+  }
+  if (vis.type === "emoji_sub") {
+    return `<div class="visual-box"><div class="emoji-cluster">${vis.emoji.repeat(vis.a - vis.b)} <span style="opacity:0.35; text-decoration:line-through;">${vis.emoji.repeat(vis.b)}</span></div></div>`;
+  }
+  if (vis.type === "emoji_groups") {
+    const plates = Array(vis.grp).fill(`<div class="group-plate">${vis.emoji.repeat(vis.per)}</div>`).join(" ");
+    return `<div class="visual-box"><div style="display:flex; flex-wrap:wrap; gap:8px; justify-content:center;">${plates}</div></div>`;
+  }
+  return "";
+}
+
+function renderStage() {
+  const isWrongMode = activeMode === "wrong_retry";
+  const lesson = isWrongMode ? { id: 0, title: "오답 노트 다시 풀기", goal: "틀렸던 문제를 내 힘으로 다시 맞혀 봐요!" } : window.YENA_LESSONS[activeLessonId - 1];
+  const st = isWrongMode ? null : getLessonState(activeLessonId);
+
+  let html = `<div class="stage-card">
+    <div class="stage-header">
+      <button class="btn btn-ghost" style="min-height:40px; padding:6px 12px; font-size:14px;" onclick="switchTab('${isWrongMode ? "wrong" : "map"}')">← 돌아가기</button>
+      <div style="font-family:'Jua'; font-size:18px;">${isWrongMode ? "📝 오답 노트" : `${lesson.id}과 · ${lesson.title}`}</div>
+      <div style="width:60px;"></div>
+    </div>`;
+
+  if (!isWrongMode) {
+    html += `
+      <div class="mode-tabs">
+        <button class="mode-chip ${activeMode === "concept" ? "active" : ""}" onclick="setStageMode('concept')">1. 개념 놀이</button>
+        <button class="mode-chip ${activeMode === "quiz" ? "active" : ""}" onclick="setStageMode('quiz')">2. 연습 퀴즈</button>
+        <button class="mode-chip ${activeMode === "test" ? "active" : ""}" onclick="setStageMode('test')">3. 통과 테스트</button>
+      </div>
+    `;
+  }
+
+  if (activeMode === "concept") {
+    const c = lesson.concepts[conceptIndex];
+    html += `
+      <div style="display:flex; align-items:center; gap:12px; margin-bottom:10px;">
+        <div>${getTotoSVG("happy", 58)}</div>
+        <div>
+          <div style="font-family:'Jua'; font-size:19px;">${c.title}</div>
+          <div style="font-size:14px; color:var(--ink-muted);">${lesson.goal}</div>
+        </div>
+      </div>
+      <p style="font-size:16px; background:#FAF5E8; padding:12px 14px; border-radius:14px; margin:8px 0;">${c.body}</p>
+      ${renderConceptVisual(c.visual)}
+      <div style="display:flex; justify-content:space-between; gap:10px; margin-top:14px;">
+        ${conceptIndex > 0
+          ? `<button class="btn btn-ghost" onclick="conceptIndex--; renderStage();">이전</button>`
+          : `<div></div>`}
+        ${conceptIndex < lesson.concepts.length - 1
+          ? `<button class="btn btn-sky" onclick="conceptIndex++; renderStage();">다음 개념 →</button>`
+          : `<button class="btn btn-primary" onclick="finishConceptAndGoQuiz()">이해했어요! 연습 퀴즈 풀기 →</button>`}
+      </div>
+    `;
+  } else {
+    // quiz | test | wrong_retry
+    if (qIndex >= qList.length) {
+      html += renderStageResult();
+    } else {
+      const q = qList[qIndex];
+      const total = qList.length;
+      const pct = Math.round(((qIndex) / total) * 100);
+      const modeLabel = activeMode === "test" ? "통과 테스트 (90점 이상 합격!)" : activeMode === "quiz" ? "연습 퀴즈" : "오답 다시 풀기";
+      html += `
+        <div class="progress-row" style="margin-bottom:12px;">
+          <span style="font-family:'Jua'; font-size:14px; color:var(--ink-muted);">${modeLabel}</span>
+          <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
+          <span class="progress-label">${qIndex + 1} / ${total}</span>
+        </div>
+        ${q.lessonTitle ? `<div style="text-align:center;"><span class="tag">${q.lessonTitle}</span></div>` : ""}
+        <div class="q-prompt">${q.prompt}</div>
+        ${renderQuestionVisual(q.visual)}
+        <div class="choices-grid" id="choicesGrid">
+          ${q.choices.map((ch, idx) => `
+            <button class="choice-btn" id="choice_${idx}" onclick="submitAnswer(${idx})" ${qAnswered ? "disabled" : ""}>${ch}</button>
+          `).join("")}
+        </div>
+        <div id="feedbackArea"></div>
+      `;
+    }
+  }
+
+  html += `</div>`;
+  document.getElementById("viewStage").innerHTML = html;
+}
+
+function finishConceptAndGoQuiz() {
+  const st = getLessonState(activeLessonId);
+  st.conceptDone = true;
+  saveLessonState(activeLessonId, st);
+  setStageMode("quiz");
+}
+
+function submitAnswer(choiceIdx) {
+  if (qAnswered) return;
+  qAnswered = true;
+  const q = qList[qIndex];
+  const chosen = q.choices[choiceIdx];
+  const isOk = chosen === q.answer;
+
+  q.choices.forEach((ch, idx) => {
+    const btn = document.getElementById(`choice_${idx}`);
+    btn.disabled = true;
+    if (ch === q.answer) btn.classList.add("correct");
+    else if (idx === choiceIdx && !isOk) btn.classList.add("wrong");
+  });
+
+  if (isOk) {
+    qScore++;
+    playTone("ok");
+    if (activeMode === "wrong_retry" && q._wrongId) {
+      // 오답노트에서 맞히면 제거!
+      const notes = getWrongNotes().filter(n => n.id !== q._wrongId);
+      saveWrongNotes(notes);
+    }
+  } else {
+    playTone("no");
+    qWrongInRun.push(q);
+    if (activeMode !== "wrong_retry") {
+      // 오답 노트에 자동 저장 (동일 문구 중복 방지)
+      const notes = getWrongNotes();
+      const lesson = window.YENA_LESSONS[activeLessonId - 1];
+      if (!notes.some(n => n.prompt === q.prompt)) {
+        notes.unshift({
+          id: `${Date.now()}_${Math.random().toString(36).slice(2,7)}`,
+          lessonId: activeLessonId,
+          lessonTitle: `${lesson.id}과 · ${lesson.title}`,
+          prompt: q.prompt,
+          visual: q.visual || null,
+          choices: q.choices,
+          answer: q.answer,
+          hint: q.hint
+        });
+        saveWrongNotes(notes);
+      }
+    }
+  }
+
+  updateTopBadges();
+
+  const fb = document.getElementById("feedbackArea");
+  fb.innerHTML = `
+    <div class="feedback-box ${isOk ? "ok" : "no"}">
+      <div>${getTotoSVG(isOk ? "excited" : "encourage", 48)}</div>
+      <div style="flex:1;">
+        <div style="font-family:'Jua'; font-size:17px;">${isOk ? "정답이에요! 정말 잘했어요! 🎉" : `아쉬워요! 정답은 '${q.answer}'이에요.`}</div>
+        <div style="font-size:14px; margin-top:2px;">${q.hint}</div>
+        ${!isOk && activeMode !== "wrong_retry" ? `<div style="font-size:12px; margin-top:4px; opacity:0.85;">📝 오답 노트에 자동으로 담아 두었어요!</div>` : ""}
+      </div>
+    </div>
+    <div style="text-align:right; margin-top:12px;">
+      <button class="btn btn-primary" onclick="nextQuestion()">${qIndex + 1 < qList.length ? "다음 문제 →" : "결과 보기 →"}</button>
+    </div>
+  `;
+}
+
+function nextQuestion() {
+  qIndex++;
+  qAnswered = false;
+  if (qIndex >= qList.length && activeMode === "test") {
+    finalizeTestResult();
+  }
+  renderStage();
+}
+
+function finalizeTestResult() {
+  const score = Math.round((qScore / qList.length) * 100);
+  const st = getLessonState(activeLessonId);
+  if (score > st.testBest) st.testBest = score;
+
+  let addedMin = 0;
+  let newTier = st.rewardTierClaimed || 0;
+
+  if (score === 100 && newTier < 3) {
+    const prevMin = newTier === 2 ? 15 : newTier === 1 ? 5 : 0;
+    addedMin = 20 - prevMin;
+    newTier = 3;
+  } else if (score >= 90 && newTier < 2) {
+    const prevMin = newTier === 1 ? 5 : 0;
+    addedMin = 15 - prevMin;
+    newTier = 2;
+  } else if (score >= 70 && newTier < 1) {
+    addedMin = 5;
+    newTier = 1;
+  }
+
+  if (addedMin > 0) {
+    st.rewardTierClaimed = newTier;
+    setRewardMinutes(getRewardMinutes() + addedMin);
+    addRewardLog(`${activeLessonId}과 테스트 ${score}점 달성!`, addedMin);
+  }
+
+  if (score >= 90) {
+    st.passed = true;
+    playTone("win");
+    if (activeLessonId < 20) {
+      const nextSt = getLessonState(activeLessonId + 1);
+      if (!nextSt.unlocked) {
+        nextSt.unlocked = true;
+        saveLessonState(activeLessonId + 1, nextSt);
+      }
+    }
+  }
+  saveLessonState(activeLessonId, st);
+  window._lastTestAddedMin = addedMin;
+  updateTopBadges();
+}
+
+function renderStageResult() {
+  const score = Math.round((qScore / qList.length) * 100);
+  if (activeMode === "quiz") {
+    const st = getLessonState(activeLessonId);
+    if (score > st.quizBest) { st.quizBest = score; saveLessonState(activeLessonId, st); }
+    return `
+      <div style="text-align:center; padding:12px 0;">
+        <div>${getTotoSVG(score >= 80 ? "excited" : "happy", 90)}</div>
+        <h2 style="font-family:'Jua'; font-size:26px; margin:8px 0;">연습 퀴즈 완료! ${score}점</h2>
+        <p style="color:var(--ink-muted);">${qList.length}문제 중 ${qScore}문제를 맞혔어요.</p>
+        <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin-top:16px;">
+          <button class="btn btn-ghost" onclick="setStageMode('quiz')">다시 연습하기</button>
+          <button class="btn btn-primary" onclick="setStageMode('test')">통과 테스트 도전하기! →</button>
+        </div>
+      </div>
+    `;
+  }
+
+  if (activeMode === "wrong_retry") {
+    const left = getWrongNotes().length;
+    return `
+      <div style="text-align:center; padding:12px 0;">
+        <div>${getTotoSVG(left === 0 ? "crown" : "excited", 90)}</div>
+        <h2 style="font-family:'Jua'; font-size:26px; margin:8px 0;">오답 다시 풀기 끝!</h2>
+        <p style="color:var(--ink-muted);">${qList.length}문제 중 ${qScore}문제를 해결했어요. 남은 오답: ${left}개</p>
+        <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin-top:16px;">
+          <button class="btn btn-mint" onclick="switchTab('wrong')">오답 노트로 가기</button>
+          <button class="btn btn-primary" onclick="switchTab('map')">탐험 지도로 가기</button>
+        </div>
+      </div>
+    `;
+  }
+
+  // Test result
+  const passed = score >= 90;
+  const addedMin = window._lastTestAddedMin || 0;
+  return `
+    <div style="text-align:center; padding:10px 0;">
+      <div>${getTotoSVG(passed ? "crown" : "encourage", 96)}</div>
+      <h2 style="font-family:'Jua'; font-size:28px; margin:8px 0; color:${passed ? "var(--mint-dark)" : "var(--coral-dark)"};">
+        ${passed ? `축하해요! ${score}점 통과! 🎉` : `${score}점 · 조금만 더 힘내자!`}
+      </h2>
+      <p style="font-size:15px; color:var(--ink-muted);">
+        ${passed
+          ? (activeLessonId < 20 ? `${activeLessonId + 1}과가 새로 열렸어요!` : "와! 20과까지 모두 마스터했어요!")
+          : "90점 이상이면 다음 과로 넘어갈 수 있어요. 오답 노트에서 틀린 문제를 확인해 볼까요?"}
+      </p>
+      ${addedMin > 0 ? `
+        <div style="display:inline-block; background:#FFF3D1; border:2px solid #FFD166; border-radius:16px; padding:10px 18px; margin:10px 0; font-family:'Jua'; font-size:18px; color:#8C5500;">
+          📱 핸드폰 보상 시간 +${addedMin}분 획득!
+        </div>
+      ` : ""}
+      <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin-top:16px;">
+        ${!passed ? `<button class="btn btn-sky" onclick="setStageMode('test')">테스트 다시 도전</button>` : ""}
+        ${qWrongInRun.length > 0 ? `<button class="btn btn-amber" onclick="switchTab('wrong')">📝 오답 노트 풀기</button>` : ""}
+        <button class="btn btn-primary" onclick="switchTab('map')">탐험 지도로 가기</button>
+      </div>
+    </div>
+  `;
+}
+
+// ---- 3. 오답 노트 렌더링 ----
+function renderWrong() {
+  const notes = getWrongNotes();
+  let html = `
+    <div class="info-card" style="display:flex; align-items:center; justify-content:space-between; gap:12px;">
+      <div>
+        <h2 style="font-family:'Jua'; font-size:22px; margin:0 0 4px;">📝 예나의 오답 노트</h2>
+        <div style="font-size:14px; color:var(--ink-muted);">틀린 문제를 다시 풀어서 맞히면 자동으로 해결돼요!</div>
+      </div>
+      ${notes.length > 0 ? `<button class="btn btn-primary" onclick="startWrongRetryAll()">모두 다시 풀기 (${notes.length})</button>` : ""}
+    </div>
+  `;
+
+  if (notes.length === 0) {
+    html += `
+      <div class="info-card" style="text-align:center; padding:32px 16px;">
+        <div>${getTotoSVG("crown", 86)}</div>
+        <h3 style="font-family:'Jua'; font-size:20px; margin:10px 0 4px;">틀린 문제가 하나도 없어요!</h3>
+        <p style="color:var(--ink-muted); font-size:14px;">정말 꼼꼼하게 잘 풀고 있네요. 탐험 지도에서 다음 과에 도전해 볼까요?</p>
+      </div>
+    `;
+  } else {
+    notes.forEach((n, idx) => {
+      html += `
+        <div class="wrong-item">
+          <div style="min-width:0;">
+            <span class="tag">${n.lessonTitle}</span>
+            <div style="font-family:'Jua'; font-size:17px; margin-top:6px;">${n.prompt}</div>
+          </div>
+          <button class="btn btn-mint" style="min-height:44px; padding:8px 14px; font-size:15px; flex-shrink:0;" onclick="startWrongRetryOne(${idx})">다시 풀기</button>
+        </div>
+      `;
+    });
+  }
+
+  document.getElementById("viewWrong").innerHTML = html;
+}
+
+function startWrongRetryAll() {
+  const notes = getWrongNotes();
+  if (!notes.length) return;
+  activeMode = "wrong_retry";
+  qList = notes.map(n => ({ ...n, _wrongId: n.id }));
+  qIndex = 0; qScore = 0; qAnswered = false; qWrongInRun = [];
+  switchTab("stage");
+  renderStage();
+}
+
+function startWrongRetryOne(idx) {
+  const notes = getWrongNotes();
+  const n = notes[idx];
+  if (!n) return;
+  activeMode = "wrong_retry";
+  qList = [{ ...n, _wrongId: n.id }];
+  qIndex = 0; qScore = 0; qAnswered = false; qWrongInRun = [];
+  switchTab("stage");
+  renderStage();
+}
+
+// ---- 4. 핸드폰 시간 보상 지갑 ----
+function renderReward() {
+  const mins = getRewardMinutes();
+  const logs = getRewardLogs();
+  const unlockAll = isParentUnlockAll();
+
+  let html = `
+    <div class="reward-hero">
+      <div style="font-family:'Jua'; font-size:16px;">📱 현재 사용할 수 있는 핸드폰 보상 시간</div>
+      <div class="reward-big">${mins}분</div>
+      <div style="font-size:13px; opacity:0.85;">열심히 수학 문제를 풀어서 모은 소중한 시간이에요!</div>
+    </div>
+
+    <div class="info-card">
+      <h3 style="font-family:'Jua'; font-size:18px; margin:0 0 8px;">🎁 점수대별 핸드폰 시간 보상 규칙</h3>
+      <table class="tier-table">
+        <tr><th>테스트 점수</th><th>보상 시간</th></tr>
+        <tr><td>👑 100점 (만점!)</td><td>+20분</td></tr>
+        <tr><td>🎉 90점 (통과!)</td><td>+15분</td></tr>
+        <tr><td>💪 70 ~ 80점 (열심히 했어요!)</td><td>+5분</td></tr>
+      </table>
+      <div style="font-size:12px; color:var(--ink-muted); margin-top:8px;">
+        * 각 과마다 최고 달성 점수대 기준으로 보상이 지급돼요 (예: 90점 통과 후 100점 재달성 시 +5분 추가).
+      </div>
+    </div>
+
+    <div class="info-card">
+      <h3 style="font-family:'Jua'; font-size:18px; margin:0 0 8px;">👨‍👧 아빠 확인 · 보상 시간 사용하기</h3>
+      <div style="font-size:13px; color:var(--ink-muted); margin-bottom:10px;">예나가 핸드폰 시간을 쓸 때 아래 버튼으로 차감해 주세요.</div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button class="btn btn-amber" style="min-height:44px; font-size:15px;" onclick="useRewardTime(10)" ${mins < 10 ? "disabled" : ""}>10분 사용</button>
+        <button class="btn btn-amber" style="min-height:44px; font-size:15px;" onclick="useRewardTime(15)" ${mins < 15 ? "disabled" : ""}>15분 사용</button>
+        <button class="btn btn-amber" style="min-height:44px; font-size:15px;" onclick="useRewardTime(30)" ${mins < 30 ? "disabled" : ""}>30분 사용</button>
+        <button class="btn btn-ghost" style="min-height:44px; font-size:14px;" onclick="addBonusTime(5)">+5분 특별 보너스</button>
+      </div>
+    </div>
+
+    <div class="info-card">
+      <h3 style="font-family:'Jua'; font-size:18px; margin:0 0 8px;">📜 최근 보상 · 사용 기록</h3>
+      ${logs.length === 0
+        ? `<div style="font-size:14px; color:var(--ink-muted);">아직 기록이 없어요. 1과 테스트에 도전해 보세요!</div>`
+        : logs.slice(0, 12).map(l => `
+          <div style="display:flex; justify-content:space-between; padding:7px 0; border-bottom:1px solid var(--line); font-size:14px;">
+            <span><span style="color:var(--ink-muted); font-size:12px; margin-right:6px;">${l.ts}</span>${l.text}</span>
+            <strong style="font-family:'Jua'; color:${l.delta >= 0 ? "var(--mint-dark)" : "var(--coral-dark)"};">${l.delta >= 0 ? `+${l.delta}분` : `${l.delta}분`}</strong>
+          </div>
+        `).join("")}
+    </div>
+
+    <div class="info-card" style="display:flex; align-items:center; justify-content:space-between; gap:10px;">
+      <div>
+        <div style="font-family:'Jua'; font-size:15px;">🔓 아빠용: 모든 과 미리 열기</div>
+        <div style="font-size:12px; color:var(--ink-muted);">잠긴 과의 내용이나 문제를 미리 확인하고 싶을 때 켜세요.</div>
+      </div>
+      <button class="btn ${unlockAll ? "btn-mint" : "btn-ghost"}" style="min-height:40px; font-size:14px;" onclick="toggleParentUnlockAll()">
+        ${unlockAll ? "켜짐 (전체 열림)" : "꺼짐 (순차 진행)"}
+      </button>
+    </div>
+  `;
+
+  document.getElementById("viewReward").innerHTML = html;
+}
+
+function useRewardTime(amount) {
+  const cur = getRewardMinutes();
+  if (cur < amount) return;
+  setRewardMinutes(cur - amount);
+  addRewardLog("핸드폰 보상 시간 사용", -amount);
+  renderReward();
+  updateTopBadges();
+}
+
+function addBonusTime(amount) {
+  setRewardMinutes(getRewardMinutes() + amount);
+  addRewardLog("아빠 특별 칭찬 보너스!", amount);
+  renderReward();
+  updateTopBadges();
+}
+
+// ---- 5. 성장 기록 ----
+function renderStats() {
+  let passed = 0, sumBest = 0, tested = 0;
+  for (let i = 1; i <= 20; i++) {
+    const st = getLessonState(i);
+    if (st.passed) passed++;
+    if (st.testBest > 0) { sumBest += st.testBest; tested++; }
+  }
+  const avg = tested ? Math.round(sumBest / tested) : 0;
+
+  let html = `
+    <div class="info-card" style="display:grid; grid-template-columns:repeat(3,1fr); gap:10px; text-align:center;">
+      <div>
+        <div style="font-size:12px; color:var(--ink-muted);">통과한 과</div>
+        <div style="font-family:'Jua'; font-size:26px; color:var(--mint-dark);">${passed} / 20</div>
+      </div>
+      <div>
+        <div style="font-size:12px; color:var(--ink-muted);">테스트 평균</div>
+        <div style="font-family:'Jua'; font-size:26px; color:var(--sky-dark);">${avg}점</div>
+      </div>
+      <div>
+        <div style="font-size:12px; color:var(--ink-muted);">남은 오답</div>
+        <div style="font-family:'Jua'; font-size:26px; color:var(--coral-dark);">${getWrongNotes().length}개</div>
+      </div>
+    </div>
+
+    <div class="info-card">
+      <h3 style="font-family:'Jua'; font-size:18px; margin:0 0 12px;">📚 단원별 달성 현황</h3>
+      ${window.YENA_UNITS.map(u => {
+        const ls = window.YENA_LESSONS.filter(l => l.unit === u.id);
+        const done = ls.filter(l => getLessonState(l.id).passed).length;
+        const p = Math.round((done / ls.length) * 100);
+        return `
+          <div style="margin-bottom:12px;">
+            <div style="display:flex; justify-content:space-between; font-size:14px; margin-bottom:4px;">
+              <span style="font-family:'Jua';">${u.name}</span>
+              <span>${done}/${ls.length} (${p}%)</span>
+            </div>
+            <div class="progress-track"><div class="progress-fill" style="width:${p}%; background:${u.color};"></div></div>
+          </div>
+        `;
+      }).join("")}
+    </div>
+  `;
+
+  document.getElementById("viewStats").innerHTML = html;
+}
+
+function renderAll() {
+  updateTopBadges();
+  if (currentTab === "map") renderMap();
+  else if (currentTab === "wrong") renderWrong();
+  else if (currentTab === "reward") renderReward();
+  else if (currentTab === "stats") renderStats();
+}
+
+renderAll();
+</script>
+</body>
+</html>

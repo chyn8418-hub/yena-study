@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<title>예나의 즐거운 공부방</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@700&family=Jua&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" />
+<style>
+  :root {
+    --bg: #FFF9EB;
+    --ink: #2D2A32;
+    --muted: #6E6778;
+    --line: #F0E4C8;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0; padding: 28px 18px 40px;
+    background: var(--bg); color: var(--ink);
+    font-family: 'Pretendard', sans-serif;
+    min-height: 100vh; display: grid; place-items: center;
+  }
+  .wrap { width: 100%; max-width: 560px; text-align: center; }
+  h1 { font-family: 'Jua', sans-serif; font-size: 32px; margin: 0 0 8px; }
+  .sub { font-family: 'Gaegu', sans-serif; font-size: 22px; color: var(--muted); margin: 0 0 26px; }
+  .cards { display: grid; gap: 16px; }
+  .app-link {
+    display: flex; align-items: center; gap: 16px; text-align: left;
+    text-decoration: none; color: var(--ink);
+    background: #fff; border: 3px solid var(--line); border-radius: 24px;
+    padding: 20px; box-shadow: 0 6px 0 var(--line);
+    transition: transform 0.1s ease;
+  }
+  .app-link:active { transform: translateY(4px); box-shadow: 0 2px 0 var(--line); }
+  .app-link.math { border-color: #FFC6BE; box-shadow: 0 6px 0 #F5ADA3; background: #FFFDF9; }
+  .app-link.units { border-color: #B4E6D9; box-shadow: 0 6px 0 #93D6C4; background: #F8FFFC; }
+  .ico { font-size: 46px; flex-shrink: 0; }
+  .title { font-family: 'Jua', sans-serif; font-size: 22px; margin-bottom: 4px; }
+  .desc { font-size: 14px; color: var(--muted); line-height: 1.4; }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>✨ 예나의 즐거운 공부방 ✨</h1>
+    <p class="sub">오늘 어떤 탐험을 떠날까?</p>
+    <div class="cards">
+      <a class="app-link math" href="./math/">
+        <div class="ico">🐰</div>
+        <div>
+          <div class="title">예나의 수학 탐험대 (20과)</div>
+          <div class="desc">토토와 함께 수 개념부터 덧셈·뺄셈·구구단까지! 테스트 통과하고 핸드폰 시간 보상 받자!</div>
+        </div>
+      </a>
+      <a class="app-link units" href="./units/">
+        <div class="ico">🐶</div>
+        <div>
+          <div class="title">예나의 단위 탐험대 (20과)</div>
+          <div class="desc">몽이와 함께 길이(mm·cm·m·km), 시간, 무게(g·kg·t), 들이(mL·L), 돈 단위까지 완벽 마스터!</div>
+        </div>
+      </a>
+    </div>
+  </div>
+</body>
+</html>
